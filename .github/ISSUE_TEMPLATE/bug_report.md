@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Report a bug affecting icon registration, rendering, settings, or builder behavior
+about: Create a report to help us improve
 labels: bug
 ---
 
@@ -16,11 +16,8 @@ labels: bug
 
 ## Environment
 
-- Plugin version:
-- WordPress version:
-- PHP version:
-- Elementor version:
+- Version:
+- Runtime (Node, PHP, browser):
 - OS:
-- Browser:
 
 ## Additional Context

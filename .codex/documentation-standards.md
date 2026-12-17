@@ -103,4 +103,4 @@ When agent roles change, update all affected files together:
 Claude Code remains primary unless Bradley Potts explicitly changes that rule.
 Codex remains the documentation, release, production-stabilization, repo-hygiene,
 changelog/release-note, and config-standardization counterpart.
-Copilot remains support-only. Jules remains maintenance-only.
+Copilot remains support-only. Antigravity remains maintenance-only.

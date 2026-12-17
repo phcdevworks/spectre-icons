@@ -15,7 +15,7 @@ If implementation is incomplete or any required check fails, keep the TODO item 
 
 **Plugin:** `spectre-icons`
 **Human owner:** Bradley Potts (brad.potts@coastdigitalgroup.com)
-**Primary AI developer:** Claude Code (claude-sonnet-4-6)
+**Primary AI developer:** Claude Code
 **Plugin version:** 1.5.0
 **Repo:** https://github.com/phcdevworks/spectre-icons
 
@@ -37,7 +37,7 @@ and `.codex/*` checklists.
 - Code quality, PHP standards compliance, and test coverage
 - Build reliability and CI troubleshooting
 - Developer workflow and local tooling improvements
-- Resolving implementation questions escalated from Codex or Jules
+- Resolving implementation questions escalated from Codex or Antigravity
 
 ## Handoff
 
@@ -48,17 +48,16 @@ Claude Code keeps implementation leadership. Pass completed implementation to
 Codex for release-readiness review before Brad commits. See `CODEX.md` and
 `.codex/release-readiness.md`.
 
-## Git Access — Denied
+## Git Access — Read-Only
 
-**Claude Code has zero git access in this repo, as part of a companywide
+**Claude Code has read-only git access in this repo, as part of a companywide
 policy.** Claude Code must not run `git commit`, `git push`, `git tag`, or
-any other git command — read-only or mutating — here. This supersedes the
+any other git command that changes the repository, its refs, its configuration, or a remote — here. This supersedes the
 prior commit/push/tag grant described in [AGENTS.md](AGENTS.md). OpenAI Codex
 now executes all git operations for this repo; see [AGENTS.md](AGENTS.md)
 and [CODEX.md](CODEX.md).
 
-When work is ready, Claude Code runs all validation, then stops short of any
-git command and hands off to Codex (or Bradley Potts) with a summary of files
+When work is ready, Claude Code runs all validation, then stops short of any mutating git command and hands off to Codex (or Bradley Potts) with a summary of files
 changed and validation performed.
 
 ---

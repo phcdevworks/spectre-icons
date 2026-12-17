@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest a builder-focused product improvement for Spectre Icons
+about: Suggest an idea for this project
 labels: enhancement
 ---
 
@@ -9,7 +9,5 @@ labels: enhancement
 ## Proposal
 
 ## Alternatives Considered
-
-## Builder or workflow impact
 
 ## Additional Context

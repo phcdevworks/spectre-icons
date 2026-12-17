@@ -36,7 +36,7 @@ actual git commands for it, not just for Codex's own
 documentation/release/hygiene commits.
 
 Codex does not replace Claude Code as lead developer, GitHub Copilot as general
-IDE assistance, or Google Jules as the small-maintenance automation agent.
+IDE assistance, or Google Antigravity as the small-maintenance automation agent.
 
 ## Core Rules
 
@@ -77,7 +77,7 @@ If these files disagree, follow this order of authority:
 See `AGENTS.md` for the full agent roster, edit boundaries, and PR requirements.
 
 If a Codex task becomes substantial feature implementation, hand the
-implementation direction back to Claude Code. If a Jules task grows beyond a
+implementation direction back to Claude Code. If an Antigravity task grows beyond a
 small fix or dependency update, escalate it to Claude Code and ask Codex to
 review release risk afterward.
 
@@ -103,7 +103,7 @@ Codex should not:
 - replace `CLAUDE.md` with a separate implementation doctrine
 - make speculative product expansions
 - assign Copilot ownership or release authority
-- assign Jules large feature work or release authority
+- assign Antigravity large feature work or release authority
 - modify bundled SVG icon source assets
 - change locked serialization slugs or class prefixes
 
@@ -229,3 +229,32 @@ Before cutting a release, Codex verifies:
    stays with Bradley Potts.
 
 Use `.codex/release-readiness.md` as the working checklist.
+
+## Entry Point
+
+At the start of any Codex session:
+
+1. Read `CLAUDE.md` for development authority and project rules.
+2. Read this file for Codex-specific procedures.
+3. Check `CHANGELOG.md [Unreleased]` (where present) for pending changes.
+
+## Operating Principles
+
+1. Read `AGENTS.md` before taking any action.
+2. Keep changes scoped, conservative, and aligned with existing repository
+   patterns.
+3. Run `npm run check` before every commit; never commit a failing state.
+4. Never hand-edit generated outputs; regenerate them from source.
+5. Keep standard-owned files and sections in line with the HQ
+   `REPO_STANDARD.md` rather than diverging locally.
+
+## Git Boundaries
+
+Codex may inspect git status and diffs freely. Codex must not reset, discard,
+or overwrite changes it did not make. Existing local edits are assumed to
+belong to Bradley Potts, Claude Code, or another active process.
+
+Codex validates changes, then stages, commits, and pushes them directly to
+`main`. Codex creates tags and GitHub Releases only when Bradley Potts says to
+get this repo ready for release; package publishing stays with Bradley Potts.
+Pull requests require Bradley's explicit exception.

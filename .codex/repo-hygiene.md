@@ -9,7 +9,7 @@ stabilization, and configuration standardization.
       hygiene, changelog/release-note support, or config cleanup.
 - [ ] The work does not replace Claude Code's lead implementation role.
 - [ ] The work does not assign ownership or release decisions to GitHub Copilot.
-- [ ] The work does not expand Google Jules beyond small fixes, dependency
+- [ ] The work does not expand Google Antigravity beyond small fixes, dependency
       updates, and micro-updates.
 - [ ] The work does not modify bundled SVG source assets or locked icon slugs.
 
@@ -22,7 +22,7 @@ stabilization, and configuration standardization.
 - [ ] Keep Codex release, docs, stabilization, and hygiene guidance in `CODEX.md`
       and `.codex/*`.
 - [ ] Keep Copilot support guidance in `.github/copilot-instructions.md`.
-- [ ] Use `AGENTS.md` for Jules guidance unless an official Jules-specific file
+- [ ] Use `AGENTS.md` for Antigravity guidance unless an official Antigravity-specific file
       is introduced later.
 
 ## Release And Changelog Hygiene

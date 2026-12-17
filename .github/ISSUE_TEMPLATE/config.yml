@@ -1,6 +1,5 @@
 blank_issues_enabled: false
-
 contact_links:
   - name: Security issue
-    url: https://github.com/phcdevworks/spectre-icons/security/policy
-    about: Please report security issues via the security policy flow.
+    url: https://github.com/phcdevworks/spectre-icons/blob/main/SECURITY.md
+    about: Report security issues privately, as described in SECURITY.md.

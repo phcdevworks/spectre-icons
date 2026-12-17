@@ -8,6 +8,19 @@ reflects WordPress plugin releases for Spectre Icons.
 
 ### Changed
 
+- Brought the repo to the companywide repo standard (`REPO_STANDARD.md` in both
+  HQ roots, 2026-12-15): standard `.editorconfig`, `.gitattributes`, and
+  `.claude/settings.json`, Dependabot config, and issue templates; every agent
+  guide carries the required sections; guides name Claude Code without a model
+  ID. Added `.codex/README.md`. Retired issue templates `config_drift.md`,
+  `docs_request.md`; their standard replacements cover them.
+- Google Antigravity replaces Google Jules as the bounded automated-maintenance
+  agent (Bradley Potts, 2026-12-15), with the same scope and commit authority:
+  `JULES.md` is now `ANTIGRAVITY.md`, and every agent guide names Antigravity.
+- Claude Code now has read-only git access here, as companywide (Bradley
+  Potts, 2026-12-12): it may read status, diffs, and history, and every
+  mutating git command stays denied in the agent guides and
+  `.claude/settings.json`. Codex still executes all commits and pushes.
 - Standardized the product summary against the approved PHCDevworks product
   description.
 - Widened the `phpunit/phpunit` dev constraint to `^9.6 || ^12.5`. PHP 8.3+

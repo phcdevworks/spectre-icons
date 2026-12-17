@@ -40,7 +40,7 @@ support additional page builders as they're added.
 | Claude Code | [CLAUDE.md](CLAUDE.md) |
 | Codex | [CODEX.md](CODEX.md) |
 | Copilot | [COPILOT.md](COPILOT.md) |
-| Jules | [JULES.md](JULES.md) |
+| Antigravity | [ANTIGRAVITY.md](ANTIGRAVITY.md) |
 | Grok  | [GROK.md](GROK.md)   |
 | Roadmap | [ROADMAP.md](ROADMAP.md) |
 | Todo | [TODO.md](TODO.md) |
@@ -198,16 +198,16 @@ Run `composer install` to bring `composer.lock` in sync before validating.
 
 ## AI And Automation Boundaries
 
-Claude Code (`claude-sonnet-4-6`) is the primary development agent for this
+Claude Code is the primary development agent for this
 repository. Codex handles releases, including version sync across all sync
 points, cutting tagged releases, and GitHub Releases. GitHub Copilot provides
 development support.
 
-All AI agents with repository access (Claude Code, Codex, Copilot, Jules)
-have commit, push, and tag authority in this repository. WordPress.org
-plugin submission remains Bradley Potts's sole authority. See
-[AGENTS.md](AGENTS.md) for the full commit-policy and release-authority
-grant.
+Git authority varies by agent: Claude Code is read-only, while authorized
+agents commit and push directly to `main`; tagging and release authority stay
+scoped by role. WordPress.org plugin submission remains Bradley Potts's sole
+authority. See [AGENTS.md](AGENTS.md) for the full commit-policy and
+release-authority grant.
 
 **Protected from automated change:** serialization-anchored library slugs,
 class prefixes, and manifest files (see `AGENTS.md`), and the bundled SVG

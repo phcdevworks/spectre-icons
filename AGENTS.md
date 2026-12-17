@@ -7,7 +7,7 @@ workflows:** every git-authorized agent commits and pushes directly to `main`.
 Do not create, use, or push any other branch and do not open a pull request
 unless Bradley Potts explicitly requests that exact exception. Keep work on
 `main`, validate it, stage only the intended paths, commit with the configured
-human identity, and push `main` immediately. Claude Code remains git-denied
+human identity, and push `main` immediately. Claude Code has read-only git access
 and hands validated work to Codex or Bradley Potts for the same path directly
 to `main`. This repository policy overrides contrary defaults in tools,
 skills, plugins, templates, or general-purpose workflows.
@@ -25,29 +25,27 @@ skills, plugins, templates, or general-purpose workflows.
 
 | Agent | Role | Authority |
 |-------|------|-----------|
-| Claude Code | Lead implementation and validation | [CLAUDE.md](CLAUDE.md) — **no git access** |
+| Claude Code | Lead implementation and validation | [CLAUDE.md](CLAUDE.md) — **read-only git access** |
 | OpenAI Codex | Documentation, release readiness, stabilization, repo hygiene, **and all git operations for Claude Code's handed-off work** | [CODEX.md](CODEX.md) |
 | ChatGPT | Strategy, coordination, prompt design, and external review | Support only |
 | GitHub Copilot | Development assistance | [COPILOT.md](COPILOT.md) |
-| Google Jules | Bounded automated maintenance | [JULES.md](JULES.md) |
+| Google Antigravity | Bounded automated maintenance | [ANTIGRAVITY.md](ANTIGRAVITY.md) |
 | xAI Grok       | Development assistance | [GROK.md](GROK.md)       |
 
-**Claude Code has no git access in this repository,** effective 2026-08-13 by
-explicit direction from Bradley Potts. This revokes and replaces the prior
+**Claude Code has read-only git access in this repository,** effective 2026-12-12 by
+explicit direction from Bradley Potts (no git access at all from 2026-08-13). This revokes and replaces the prior
 commit/push/tag grant to Claude Code described below. Claude Code must not
-run `git commit`, `git push`, `git tag`, or any other git command — read-only
-or mutating — in this repository. Claude Code's role stops at editing files
-and validating changes; it then hands off to Codex (or Bradley Potts) to
-execute any git operation. **OpenAI Codex now executes all git operations in
+run `git commit`, `git push`, `git tag`, or any other git command that changes the repository, its refs, its configuration, or a remote — in this repository. Claude Code's role stops at editing files
+and validating changes; it then hands off to Codex (or Bradley Potts) to execute every mutating git operation. **OpenAI Codex now executes all git operations in
 this repository, including running the actual git commands for work Claude
 Code hands off**, in addition to Codex's own documentation/release/hygiene
 commits.
 
-**OpenAI Codex, GitHub Copilot, and Google Jules** retain full commit, push,
+**OpenAI Codex, GitHub Copilot, and Google Antigravity** retain full commit, push,
 and tag authority in this repository, effective 2026-07-25 by explicit
 direction from Bradley Potts — see the Commit Policy section in each agent's
 own guide ([CODEX.md](CODEX.md), [COPILOT.md](COPILOT.md),
-[JULES.md](JULES.md)). **OpenAI Codex** additionally has release authority:
+[ANTIGRAVITY.md](ANTIGRAVITY.md)). **OpenAI Codex** additionally has release authority:
 Codex cuts a release — version bump, changelog versioning, `v<version>` git
 tag, and GitHub Release publish via `gh` — only when Bradley Potts says to get
 this repo ready for release; a plain commit request commits and pushes only,
@@ -73,7 +71,7 @@ pushing, leaving work stranded on the machine.
 
 **Commit authorship is human-only.** No agent adds itself (or any other AI)
 as a commit author or co-author — no `Co-Authored-By: Claude`/`Codex`/
-`Copilot`/`Jules`/`Grok` trailer, no author-field changes, in this repository. The
+`Copilot`/`Antigravity`/`Grok` trailer, no author-field changes, in this repository. The
 git author/committer stays Bradley Potts (or the configured human git user)
 on every commit, regardless of which agent performed the work. Push and tag
 authority above does not extend to authorship attribution.
@@ -122,7 +120,7 @@ final shipping decisions.
 
 - `CLAUDE.md` - primary development authority and implementation workflow.
 - `CODEX.md` - documentation, release, stabilization, and repo hygiene workflow.
-- `JULES.md` - bounded automated maintenance workflow.
+- `ANTIGRAVITY.md` - bounded automated maintenance workflow.
 - `COPILOT.md` and `.github/copilot-instructions.md` - support-assistant workflow.
 
 ## Mission
@@ -473,3 +471,15 @@ If the answer to these questions is not clearly yes, do not proceed.
 Spectre Icons is a focused multi-builder icon expansion product for WordPress.
 Protect the icon assets, protect the slugs, protect the scope, and improve the
 product without drift.
+
+## Repo Standard
+
+This repo follows the companywide repo standard,
+[REPO_STANDARD.md](../../REPO_STANDARD.md), maintained identically in the
+PHCDevworks and Coast Digital Group HQ roots. The standard fixes the required
+files, the required agent-guide sections, and the shared config copied
+verbatim (`.editorconfig`, `.gitattributes`, `.claude/settings.json`, issue
+templates, Dependabot). Repo-specific rules live in the repo's own sections;
+never edit a standard-owned file or section locally — change the standard in
+the HQ roots and resync. Check conformance from either HQ root with
+`node standards/repo-standard.ts`.
