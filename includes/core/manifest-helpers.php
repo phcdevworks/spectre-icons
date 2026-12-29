@@ -27,15 +27,31 @@ function spectre_icons_reset_library_definitions_cache() {
 }
 
 /**
+ * Bundled libraries whose identity is stored in site content.
+ *
+ * LOCKED — change only when migrating all serialized icon data in the database.
+ *
+ * @return array<string,array{string,string}> Slug => [ manifest_filename, class_prefix ].
+ */
+function spectre_icons_get_anchored_libraries() {
+	return array(
+		'spectre-lucide'      => array( 'spectre-lucide.json', 'spectre-lucide-' ),
+		'spectre-fontawesome' => array( 'spectre-fontawesome.json', 'spectre-fa-' ),
+		'spectre-phosphor'    => array( 'spectre-phosphor.json', 'spectre-phosphor-' ),
+	);
+}
+
+/**
  * Return all known icon library definitions.
  *
  * Scans assets/manifests/ for *.json files and builds library definitions
  * from metadata embedded in each manifest header.  Only files that contain
  * an "icons" key are registered.
  *
- * Two slugs are SERIALIZATION-ANCHORED in PHP:
+ * These slugs are SERIALIZATION-ANCHORED in PHP:
  *   spectre-lucide      → spectre-lucide.json   (prefix: spectre-lucide-)
  *   spectre-fontawesome → spectre-fontawesome.json (prefix: spectre-fa-)
+ *   spectre-phosphor    → spectre-phosphor.json (prefix: spectre-phosphor-)
  *
  * Their manifest_file and class_prefix are locked here because every Elementor
  * icon saved to the database encodes the prefix in its class value
@@ -53,12 +69,7 @@ function spectre_icons_get_library_definitions() {
 		return $spectre_icons_library_definitions_cache;
 	}
 
-	// Slug => [ manifest_filename, class_prefix ].
-	// LOCKED — change only when migrating all serialized icon data in the database.
-	$anchored = array(
-		'spectre-lucide'      => array( 'spectre-lucide.json', 'spectre-lucide-' ),
-		'spectre-fontawesome' => array( 'spectre-fontawesome.json', 'spectre-fa-' ),
-	);
+	$anchored = spectre_icons_get_anchored_libraries();
 
 	$manifest_dir = trailingslashit( SPECTRE_ICONS_PATH . 'assets/manifests/' );
 
@@ -141,6 +152,7 @@ function spectre_icons_get_library_definitions() {
 			'manifest_file' => $manifest_file,
 			'class_prefix'  => $class_prefix,
 			'style'         => $style,
+			'default_on'    => ! isset( $meta['enabled_by_default'] ) || false !== $meta['enabled_by_default'],
 		);
 	}
 
@@ -163,8 +175,12 @@ function spectre_icons_get_library_definitions() {
 	 */
 	$ordered = apply_filters( 'spectre_icons_library_definitions', $ordered );
 
-	$spectre_icons_library_definitions_cache = $ordered;
-	return $spectre_icons_library_definitions_cache;
+	// Labels cannot be translated before init, so do not keep early results.
+	if ( did_action( 'init' ) ) {
+		$spectre_icons_library_definitions_cache = $ordered;
+	}
+
+	return $ordered;
 }
 
 /**
@@ -289,4 +305,139 @@ function spectre_icons_log_debug( $message, $context ) {
 		// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
 		error_log( sprintf( '[Spectre Icons][%s] %s', (string) $context, (string) $message ) );
 	}
+}
+
+/**
+ * Resolve a library definition to its real manifest path.
+ *
+ * Supports both external manifest_path entries (absolute path supplied
+ * directly) and bundled manifest_file entries (filename resolved under the
+ * plugin's manifests directory).
+ *
+ * @param array $def Library definition from spectre_icons_get_library_definitions().
+ * @return string Absolute manifest path, or empty string when unresolvable.
+ */
+function spectre_icons_get_def_real_path( array $def ) {
+	if ( ! empty( $def['manifest_path'] ) ) {
+		$real = wp_normalize_path( (string) $def['manifest_path'] );
+		return is_file( $real ) ? $real : '';
+	}
+
+	$manifest_file = isset( $def['manifest_file'] ) ? (string) $def['manifest_file'] : '';
+	$real          = spectre_icons_resolve_manifest_path( $manifest_file );
+	return $real ? $real : '';
+}
+
+/**
+ * Extract and sanitize the CSS class prefix from a library definition.
+ *
+ * @param array $def Library definition.
+ * @return string Sanitized class prefix.
+ */
+function spectre_icons_get_def_class_prefix( array $def ) {
+	$raw = isset( $def['class_prefix'] ) ? (string) $def['class_prefix'] : '';
+	return preg_replace( '/[^a-z0-9\-_]/i', '', $raw );
+}
+
+/**
+ * Register one library definition with the core registry.
+ *
+ * @param string $slug Library slug.
+ * @param array  $def  Library definition.
+ * @return string Absolute manifest path, or empty string when unresolvable.
+ */
+function spectre_icons_register_library( $slug, array $def ) {
+	$real = spectre_icons_get_def_real_path( $def );
+
+	if ( '' !== $real ) {
+		Spectre_Icons_Manifest_Registry::register_manifest(
+			$slug,
+			$real,
+			array(
+				'prefix'  => spectre_icons_get_def_class_prefix( $def ),
+				'options' => array(
+					'style' => isset( $def['style'] ) ? (string) $def['style'] : '',
+				),
+			)
+		);
+	}
+
+	return $real;
+}
+
+/**
+ * Register all known manifests with the core registry (idempotent).
+ *
+ * Populates the registry before any render call without going through a
+ * page builder's own icon-registration filters. Used by builder adapters and
+ * by the [spectre-icon] shortcode.
+ *
+ * Safe to call multiple times — already-registered libraries are skipped.
+ *
+ * @return void
+ */
+function spectre_icons_ensure_manifests_registered() {
+	$defs = spectre_icons_get_library_definitions();
+
+	foreach ( $defs as $slug => $def ) {
+		$slug = sanitize_key( $slug );
+		if ( '' === $slug ) {
+			continue;
+		}
+
+		if ( Spectre_Icons_Manifest_Registry::has_library( $slug ) ) {
+			continue;
+		}
+
+		spectre_icons_register_library( $slug, $def );
+	}
+}
+
+/**
+ * Return stored enabled/disabled states for known icon libraries.
+ *
+ * The option name predates the other integrations. It holds every site's saved
+ * choices, so it must not be renamed.
+ *
+ * @return array<string,bool>
+ */
+function spectre_icons_get_library_preferences() {
+	$definitions = spectre_icons_get_library_definitions();
+	$stored      = get_option( 'spectre_icons_elementor_tabs', array() );
+	$stored      = is_array( $stored ) ? $stored : array();
+	$prefs       = array();
+
+	foreach ( $definitions as $slug => $def ) {
+		$slug = sanitize_key( (string) $slug );
+		if ( '' === $slug ) {
+			continue;
+		}
+
+		// Libraries added after launch start off, so an update never adds an
+		// unexpected tab to a site's icon picker.
+		$default        = ! isset( $def['default_on'] ) || (bool) $def['default_on'];
+		$prefs[ $slug ] = isset( $stored[ $slug ] ) ? (bool) $stored[ $slug ] : $default;
+	}
+
+	return $prefs;
+}
+
+/**
+ * Whether a given icon library is enabled in settings.
+ *
+ * @param string                  $slug  Library slug.
+ * @param array<string,bool>|null $prefs Optional preloaded preferences.
+ * @return bool
+ */
+function spectre_icons_is_library_enabled( $slug, $prefs = null ) {
+	$slug = sanitize_key( $slug );
+	if ( '' === $slug ) {
+		return false;
+	}
+
+	if ( ! is_array( $prefs ) ) {
+		$prefs = spectre_icons_get_library_preferences();
+	}
+
+	return isset( $prefs[ $slug ] ) ? (bool) $prefs[ $slug ] : true;
 }

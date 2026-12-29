@@ -33,7 +33,8 @@ file.
 ## Repository Guardrails
 
 - Preserve locked identifiers: `spectre-lucide`/`spectre-lucide-`,
-  `spectre-fontawesome`/`spectre-fa-`, and `spectre-user`/`spectre-user-`
+  `spectre-fontawesome`/`spectre-fa-`,
+  `spectre-phosphor`/`spectre-phosphor-`, and `spectre-user`/`spectre-user-`
   (the `My Icons` upload library).
 - Do not edit bundled SVG source assets under `assets/iconpacks/`.
 - Keep builder-agnostic logic in `includes/core/`.

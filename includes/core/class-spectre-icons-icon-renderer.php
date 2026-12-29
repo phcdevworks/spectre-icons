@@ -103,6 +103,19 @@ if ( ! class_exists( 'Spectre_Icons_Icon_Renderer' ) ) :
 		}
 
 		/**
+		 * Return the sanitized SVG markup for one icon, without a wrapper.
+		 *
+		 * @param string $library_slug Registered library slug.
+		 * @param string $icon_slug    Icon slug within that library.
+		 * @return string Sanitized SVG markup, or empty string when not found.
+		 */
+		public static function get_svg( $library_slug, $icon_slug ) {
+			$icon = Spectre_Icons_Manifest_Registry::get_icon( $library_slug, $icon_slug );
+
+			return is_array( $icon ) ? self::build_svg_from_manifest_icon( $icon ) : '';
+		}
+
+		/**
 		 * Add a style class based on the library's style option so CSS can
 		 * target outline vs filled icons.
 		 *

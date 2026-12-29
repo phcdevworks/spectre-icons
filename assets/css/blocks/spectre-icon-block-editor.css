@@ -1,0 +1,77 @@
+/* Spectre Icon block: editor preview and icon picker. */
+
+.spectre-icons-block-preview {
+	display: inline-block;
+	max-width: 100%;
+}
+
+.spectre-icons-block-preview svg,
+.spectre-icons-picker__svg svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.wp-block-spectre-icons-icon .components-placeholder {
+	line-height: 1.4;
+}
+
+.spectre-icons-picker {
+	width: 720px;
+	max-width: 100%;
+}
+
+.spectre-icons-picker__filters {
+	display: grid;
+	grid-template-columns: 2fr 1fr;
+	gap: 16px;
+}
+
+.spectre-icons-picker__status {
+	min-height: 1.5em;
+	margin: 12px 0;
+	color: #50575e;
+}
+
+.spectre-icons-picker__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+	gap: 8px;
+	min-height: 280px;
+	align-content: start;
+	margin-bottom: 16px;
+}
+
+.spectre-icons-picker__item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+	padding: 12px 6px;
+	border: 1px solid #dcdcde;
+	border-radius: 2px;
+	background: #fff;
+	color: #1e1e1e;
+	cursor: pointer;
+}
+
+.spectre-icons-picker__item:hover,
+.spectre-icons-picker__item:focus-visible {
+	border-color: var(--wp-admin-theme-color, #2271b1);
+	outline: 2px solid transparent;
+	box-shadow: 0 0 0 1px var(--wp-admin-theme-color, #2271b1);
+}
+
+.spectre-icons-picker__svg {
+	width: 28px;
+	height: 28px;
+}
+
+.spectre-icons-picker__name {
+	overflow: hidden;
+	max-width: 100%;
+	font-size: 11px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}

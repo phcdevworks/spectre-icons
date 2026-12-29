@@ -201,7 +201,7 @@ if ( ! class_exists( 'Spectre_Icons_Elementor_Library_Adapter' ) ) :
 					continue;
 				}
 
-				$enabled    = isset( $prefs[ $slug ] ) ? (bool) $prefs[ $slug ] : true;
+				$enabled    = isset( $prefs[ $slug ] ) ? (bool) $prefs[ $slug ] : spectre_icons_is_library_enabled( $slug );
 				$tab_config = $library['config'];
 
 				// Keep render_callback available for existing content, but block

@@ -10,7 +10,7 @@ they inherit theme colors through builder color controls, and uploaded icons
 are sanitized and stored in a site-specific My Icons library.
 
 Maintained by [PHCDevworks](https://go.phcdev.co). It ships bundled SVG icon
-libraries (Lucide and Font Awesome Free) and per-library enable/disable
+libraries (Lucide, Font Awesome Free, and Phosphor) and per-library enable/disable
 controls for Elementor's icon picker today, with the architecture built to
 support additional page builders as they're added.
 
@@ -52,7 +52,7 @@ support additional page builders as they're added.
 [![GitHub pulls](https://img.shields.io/github/issues-pr/phcdevworks/spectre-icons)](https://github.com/phcdevworks/spectre-icons/pulls)
 [![License](https://img.shields.io/github/license/phcdevworks/spectre-icons)](LICENSE)
 
-Spectre Icons adds Lucide, Font Awesome Free, and your own uploaded SVG icons to
+Spectre Icons adds Lucide, Font Awesome Free, Phosphor, and your own uploaded SVG icons to
 Elementor's icon picker as inline SVG. Libraries can be enabled or disabled
 individually from plugin settings. Disabled libraries are hidden from the picker
 — icons already placed on your site keep rendering.
@@ -75,8 +75,8 @@ individually from plugin settings. Disabled libraries are hidden from the picker
 
 **Do not use Spectre Icons if:**
 
-- You are not using Elementor — Gutenberg, Divi, and other builder support is
-  planned but not yet available.
+- You need an icon picker in a builder other than Elementor or the WordPress
+  block editor, though the `[spectre-icon]` shortcode works anywhere.
 - You need custom icon fonts, CSS-class icon libraries, sprite-based rendering,
   or bulk third-party icon-pack management.
 
@@ -123,19 +123,47 @@ picker.
 
 Supported widgets include Icon, Icon Box, Icon List, and Social Icons.
 
+### Block editor
+
+Add the **Spectre Icon** block, select **Choose icon**, and search by name. Size,
+link, and accessible label are in the block sidebar, along with color and
+spacing. It does not need Elementor.
+
+### Shortcode
+
+`[spectre-icon]` renders any bundled or uploaded icon as inline SVG in content,
+widgets, or theme templates. It does not need Elementor.
+
+```text
+[spectre-icon name="github" size="20"]
+[spectre-icon name="house" library="fontawesome" label="Home"]
+```
+
+| Attribute | Purpose |
+|-----------|---------|
+| `name` | Icon name. Required; an unknown name renders nothing. |
+| `size` | Width and height in pixels. Default `24`. |
+| `library` | `lucide`, `fontawesome`, `user` (My Icons), or `phosphor`. Without it, Lucide, Font Awesome, and My Icons are searched in that order; Phosphor must be named. |
+| `label` | Accessible name. Without it the icon is decorative and hidden from screen readers. |
+
+The icon takes the surrounding text color. Font Awesome names work with or
+without their style prefix (`whatsapp` or `brands-whatsapp`).
+
 ## Included Icon Libraries
 
 - Lucide Icons
 - Font Awesome Free
+- Phosphor (regular style), off until you enable it
 - My Icons, a site-specific library for uploaded SVG files
 
 The bundled SVG files are locked source assets. Registration, rendering, and admin controls can evolve but the bundled icon files themselves are not modified as part of normal development.
 
 ## Requirements
 
-- WordPress 6.0+, tested up to 7.0
+- WordPress 6.0+, tested up to 7.2
 - PHP 7.4+
-- Elementor 3.x / 4.x, tested through Elementor 4.x
+- Elementor is optional: 3.x / 4.x for its icon picker, tested through
+  Elementor 4.x
 
 ## Development
 
@@ -152,7 +180,7 @@ npm install        # installs Playwright and wp-env
 
 ```bash
 npm run check       # composer validate + composer test + composer lint
-npm run check:full  # PHP checks + Playwright smoke, Elementor, and My Icons e2e
+npm run check:full  # PHP checks + Playwright smoke, block, Elementor, and My Icons e2e
 ```
 
 ### Individual commands
@@ -169,6 +197,7 @@ composer test            # PHPUnit — no WordPress environment required
 npm run test:e2e:setup      # start wp-env, install pinned Elementor, activate Spectre Icons
 npm run test:e2e            # full Playwright suite
 npm run test:e2e:smoke      # activation and settings check
+npm run test:e2e:block      # Spectre Icon block in the WordPress editor
 npm run test:e2e:elementor  # icon picker and rendering flows
 npm run test:e2e:my-icons   # uploaded icon picker, editor preview, and frontend flows
 npm run wp-env:stop         # stop the local environment
@@ -226,3 +255,4 @@ Bundled icon libraries retain their upstream licenses:
 
 - Lucide — ISC
 - Font Awesome Free — icons CC BY 4.0, code MIT
+- Phosphor — MIT

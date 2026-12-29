@@ -16,38 +16,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Resolve a library definition to its real manifest path.
- *
- * Supports both external manifest_path entries (absolute path supplied
- * directly) and bundled manifest_file entries (filename resolved under the
- * plugin's manifests directory).
- *
- * @param array $def Library definition from spectre_icons_get_library_definitions().
- * @return string Absolute manifest path, or empty string when unresolvable.
- */
-function spectre_icons_get_def_real_path( array $def ) {
-	if ( ! empty( $def['manifest_path'] ) ) {
-		$real = wp_normalize_path( (string) $def['manifest_path'] );
-		return is_file( $real ) ? $real : '';
-	}
-
-	$manifest_file = isset( $def['manifest_file'] ) ? (string) $def['manifest_file'] : '';
-	$real          = spectre_icons_resolve_manifest_path( $manifest_file );
-	return $real ? $real : '';
-}
-
-/**
- * Extract and sanitize the CSS class prefix from a library definition.
- *
- * @param array $def Library definition.
- * @return string Sanitized class prefix.
- */
-function spectre_icons_get_def_class_prefix( array $def ) {
-	$raw = isset( $def['class_prefix'] ) ? (string) $def['class_prefix'] : '';
-	return preg_replace( '/[^a-z0-9\-_]/i', '', $raw );
-}
-
-/**
  * Extract and validate the Elementor label icon token from a library definition.
  *
  * Only eicon-* tokens are allowed; anything else returns an empty string.
@@ -69,21 +37,7 @@ function spectre_icons_get_def_label_icon( array $def ) {
  * @return array<string,bool>
  */
 function spectre_icons_elementor_get_icon_library_preferences() {
-	$definitions = spectre_icons_get_library_definitions();
-	$stored      = get_option( 'spectre_icons_elementor_tabs', array() );
-	$stored      = is_array( $stored ) ? $stored : array();
-	$prefs       = array();
-
-	foreach ( array_keys( $definitions ) as $slug ) {
-		$slug = sanitize_key( (string) $slug );
-		if ( '' === $slug ) {
-			continue;
-		}
-
-		$prefs[ $slug ] = isset( $stored[ $slug ] ) ? (bool) $stored[ $slug ] : true;
-	}
-
-	return $prefs;
+	return spectre_icons_get_library_preferences();
 }
 
 /**
@@ -94,16 +48,7 @@ function spectre_icons_elementor_get_icon_library_preferences() {
  * @return bool
  */
 function spectre_icons_elementor_is_library_enabled( $slug, $prefs = null ) {
-	$slug = sanitize_key( $slug );
-	if ( '' === $slug ) {
-		return false;
-	}
-
-	if ( ! is_array( $prefs ) ) {
-		$prefs = spectre_icons_elementor_get_icon_library_preferences();
-	}
-
-	return isset( $prefs[ $slug ] ) ? (bool) $prefs[ $slug ] : true;
+	return spectre_icons_is_library_enabled( $slug, $prefs );
 }
 
 /**
@@ -162,25 +107,13 @@ function spectre_icons_elementor_register_manifest_libraries( $libraries ) {
 		if ( '' === $slug ) {
 			continue;
 		}
-		$real = spectre_icons_get_def_real_path( $def );
+		$real = spectre_icons_register_library( $slug, $def );
 		if ( '' === $real ) {
 			continue;
 		}
 
 		$label        = isset( $def['label'] ) ? (string) $def['label'] : $slug;
 		$class_prefix = spectre_icons_get_def_class_prefix( $def );
-		$style        = isset( $def['style'] ) ? (string) $def['style'] : '';
-
-		Spectre_Icons_Manifest_Registry::register_manifest(
-			$slug,
-			$real,
-			array(
-				'prefix'  => $class_prefix,
-				'options' => array(
-					'style' => $style,
-				),
-			)
-		);
 
 		$libraries[ $slug ] = array(
 			'label'  => $label,
@@ -190,7 +123,8 @@ function spectre_icons_elementor_register_manifest_libraries( $libraries ) {
 				'labelIcon'       => spectre_icons_get_def_label_icon( $def ),
 				'manifest'        => $real,
 				'prefix'          => $class_prefix,
-				'icons'           => Spectre_Icons_Manifest_Registry::get_icon_slugs( $slug ),
+				// A disabled library offers nothing to pick, so skip decoding it.
+				'icons'           => spectre_icons_is_library_enabled( $slug ) ? Spectre_Icons_Manifest_Registry::get_icon_slugs( $slug ) : array(),
 				'render_callback' => array( 'Spectre_Icons_Icon_Renderer', 'render_icon' ),
 				'native'          => false,
 				'ver'             => (string) filemtime( $real ),
@@ -202,48 +136,3 @@ function spectre_icons_elementor_register_manifest_libraries( $libraries ) {
 }
 
 add_filter( 'spectre_icons_elementor_icon_libraries', 'spectre_icons_elementor_register_manifest_libraries' );
-
-/**
- * Register all known manifests with the core registry (idempotent).
- *
- * Bypasses the Elementor tab filter chain so the registry is populated
- * before any render_icon call, regardless of whether the
- * elementor/icons_manager/additional_tabs filter has fired.
- *
- * Safe to call multiple times — already-registered libraries are skipped.
- *
- * @return void
- */
-function spectre_icons_ensure_manifests_registered() {
-	$defs = spectre_icons_get_library_definitions();
-
-	foreach ( $defs as $slug => $def ) {
-		$slug = sanitize_key( $slug );
-		if ( '' === $slug ) {
-			continue;
-		}
-
-		if ( Spectre_Icons_Manifest_Registry::has_library( $slug ) ) {
-			continue;
-		}
-
-		$real = spectre_icons_get_def_real_path( $def );
-		if ( '' === $real ) {
-			continue;
-		}
-
-		$class_prefix = spectre_icons_get_def_class_prefix( $def );
-		$style        = isset( $def['style'] ) ? (string) $def['style'] : '';
-
-		Spectre_Icons_Manifest_Registry::register_manifest(
-			$slug,
-			$real,
-			array(
-				'prefix'  => $class_prefix,
-				'options' => array(
-					'style' => $style,
-				),
-			)
-		);
-	}
-}

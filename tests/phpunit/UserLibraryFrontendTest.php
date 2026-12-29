@@ -31,6 +31,20 @@ final class UserLibraryFrontendTest extends Spectre_Icons_PHPUnit_Test_Case {
 	}
 
 	/**
+	 * Regression: WordPress 6.7+ reports translations requested before init,
+	 * which breaks logins and REST responses on sites that display notices.
+	 */
+	public function test_label_is_not_translated_before_init(): void {
+		$GLOBALS['spectre_wp_translated'] = array();
+		$this->assertSame( 'My Icons', Spectre_Icons_User_Library_Manager::library_definition()['label'] );
+		$this->assertSame( array(), $GLOBALS['spectre_wp_translated'] );
+
+		do_action( 'init' );
+		Spectre_Icons_User_Library_Manager::library_definition();
+		$this->assertSame( array( 'My Icons' ), $GLOBALS['spectre_wp_translated'] );
+	}
+
+	/**
 	 * spectre_icons_ensure_manifests_registered() must register a spectre-user
 	 * manifest (identified by manifest_path, not manifest_file) with the core
 	 * registry, even without the Elementor icon tab filter having fired.

@@ -21,7 +21,7 @@ To run the full gate locally:
 
 ```bash
 npm run test:e2e:setup   # start wp-env + install Elementor (once per session)
-npm run check:full       # PHP tests + lint + all three E2E suites
+npm run check:full       # PHP tests + lint + all four E2E suites
 ```
 
 CI runs all of this automatically on every PR and push to main via the
@@ -67,6 +67,7 @@ E2E job is red.
 - [ ] `spectre-lucide-` class prefix remains unchanged.
 - [ ] `spectre-lucide.json` filename remains unchanged.
 - [ ] `spectre-fontawesome` slug remains unchanged.
+- [ ] `spectre-phosphor` slug, `spectre-phosphor-` prefix, and `spectre-phosphor.json` filename remain unchanged.
 - [ ] `spectre-fa-` class prefix remains unchanged.
 - [ ] `spectre-fontawesome.json` filename remains unchanged.
 - [ ] `spectre-user` slug remains unchanged.
@@ -121,7 +122,7 @@ Status: Ready / Blocked
 - ...
 
 ### Validation Completed
-- [ ] npm run check:full (PHP + lint + E2E smoke + elementor + my-icons)
+- [ ] npm run check:full (PHP + lint + E2E smoke + block + elementor + my-icons)
 - [ ] Manual activation check
 - ...
 

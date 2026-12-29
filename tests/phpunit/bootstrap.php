@@ -119,6 +119,31 @@ if ( ! function_exists( 'do_action' ) ) {
 	}
 }
 
+if ( ! function_exists( 'add_shortcode' ) ) {
+	function add_shortcode( $tag, $callback ) {
+		$GLOBALS['spectre_wp_shortcodes'][ $tag ] = $callback;
+	}
+}
+
+if ( ! function_exists( 'shortcode_atts' ) ) {
+	function shortcode_atts( $pairs, $atts, $shortcode = '' ) {
+		return array_merge( $pairs, array_intersect_key( (array) $atts, $pairs ) );
+	}
+}
+
+if ( ! function_exists( 'get_block_wrapper_attributes' ) ) {
+	function get_block_wrapper_attributes( $extra_attributes = array() ) {
+		$extra_class = isset( $extra_attributes['class'] ) ? ' ' . $extra_attributes['class'] : '';
+		return 'class="wp-block-spectre-icons-icon' . esc_attr( $extra_class ) . '"';
+	}
+}
+
+if ( ! function_exists( 'esc_url' ) ) {
+	function esc_url( $url ) {
+		return preg_match( '#^(https?://|/|\#)#', (string) $url ) ? esc_attr( $url ) : '';
+	}
+}
+
 if ( ! function_exists( 'did_action' ) ) {
 	function did_action( $hook_name ) {
 		return isset( $GLOBALS['spectre_wp_actions'][ $hook_name ] ) ? (int) $GLOBALS['spectre_wp_actions'][ $hook_name ] : 0;
@@ -202,6 +227,7 @@ if ( ! function_exists( 'esc_html' ) ) {
 
 if ( ! function_exists( '__' ) ) {
 	function __( $text, $domain = null ) {
+		$GLOBALS['spectre_wp_translated'][] = $text;
 		return $text;
 	}
 }
@@ -331,6 +357,9 @@ require_once SPECTRE_ICONS_PATH . 'includes/core/class-spectre-icons-manifest-re
 require_once SPECTRE_ICONS_PATH . 'includes/core/class-spectre-icons-icon-renderer.php';
 require_once SPECTRE_ICONS_PATH . 'includes/core/manifest-helpers.php';
 require_once SPECTRE_ICONS_PATH . 'includes/core/class-spectre-icons-user-library-manager.php';
+require_once SPECTRE_ICONS_PATH . 'includes/core/class-spectre-icons-catalog.php';
+require_once SPECTRE_ICONS_PATH . 'includes/core/class-spectre-icons-shortcode.php';
+require_once SPECTRE_ICONS_PATH . 'includes/blocks/class-spectre-icons-block.php';
 require_once SPECTRE_ICONS_PATH . 'includes/elementor/class-spectre-icons-elementor-settings.php';
 require_once SPECTRE_ICONS_PATH . 'includes/elementor/class-spectre-icons-elementor-library-adapter.php';
 require_once SPECTRE_ICONS_PATH . 'includes/elementor/icon-libraries.php';
@@ -351,6 +380,7 @@ abstract class Spectre_Icons_PHPUnit_Test_Case extends TestCase {
 		add_filter( 'spectre_icons_elementor_icon_libraries', 'spectre_icons_elementor_register_manifest_libraries' );
 		$this->reset_static_property( 'Spectre_Icons_Manifest_Registry', 'libraries', array() );
 		$this->reset_static_property( 'Spectre_Icons_Manifest_Registry', 'icons_cache', array() );
+		$this->reset_static_property( 'Spectre_Icons_Manifest_Registry', 'raw_cache', array() );
 		$this->reset_static_property( 'Spectre_Icons_Elementor_Library_Adapter', 'instance', null );
 	}
 

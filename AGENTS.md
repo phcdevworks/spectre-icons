@@ -204,7 +204,7 @@ Roadmap Self-Expansion." Applied to this repo:
   reordered phases by the agent's own analysis — but never mark a phase
   delivered without `npm run check` (and `npm run check:full` for E2E-relevant
   builder work) passing, and never claim a candidate builder (Beaver Builder,
-  Divi, Oxygen, Bricks, Gutenberg) is supported until it has actually shipped
+  Divi, Oxygen, Bricks) is supported until it has actually shipped
   — see Supported and Target Builder Strategy above.
 - Surface any new TODO request or roadmap expansion in the handoff for Bradley
   Potts in the same change it was made, and reflect cross-repo-relevant
@@ -217,8 +217,9 @@ These rules apply to every agent without exception.
 | Path | Status | Notes |
 |---|---|---|
 | `spectre-icons.php` | May edit | Plugin bootstrap, version constant, require list |
-| `includes/core/` | May edit | Builder-agnostic implementation |
+| `includes/core/` | May edit | Builder-agnostic implementation; the single source of truth for icon registration, lookup, search, and rendering |
 | `includes/elementor/` | May edit | Elementor adapter and integration logic |
+| `includes/blocks/` | May edit | WordPress block editor integration; the block name and attribute names in `block.json` are serialization-anchored |
 | `assets/manifests/*.json` | May edit | Metadata corrections only for bundled libraries; SVG payloads locked |
 | `assets/css/`, `assets/js/` | May edit | Admin and editor UI assets |
 | `tests/` | May edit | PHPUnit and Playwright test coverage |
@@ -270,6 +271,7 @@ The following slugs and class prefixes are LOCKED in PHP and must never change:
 |-----------------------|-------------------|--------------------------------------------------|
 | `spectre-lucide`      | `spectre-lucide-` | `spectre-lucide.json`                            |
 | `spectre-fontawesome` | `spectre-fa-`     | `spectre-fontawesome.json`                       |
+| `spectre-phosphor`    | `spectre-phosphor-` | `spectre-phosphor.json`                        |
 | `spectre-user`        | `spectre-user-`   | per-site generated manifest (`My Icons` uploads) |
 
 Every icon saved to the database encodes the prefix in its class value
@@ -313,7 +315,7 @@ Support strategy:
 Candidate downstream builder targets:
 
 - Elementor (active)
-- Gutenberg / block editor
+- WordPress block editor (active, through the Spectre Icon block)
 - Divi
 - Beaver Builder
 - Oxygen

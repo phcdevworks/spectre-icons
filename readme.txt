@@ -2,23 +2,26 @@
 Contributors: phcdevworks
 Tags: icons, elementor, svg, lucide, font awesome
 Requires at least: 6.0
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Adds Lucide, Font Awesome, and uploaded SVG icon libraries to Elementor's icon picker.
+Adds Lucide, Font Awesome, Phosphor, and uploaded SVG icons to the block editor and Elementor.
 
 == Description ==
 
 Spectre Icons registers curated and uploaded SVG icon libraries inside Elementor's icon picker and renders them as inline SVGs on the frontend.
 
 * Enable or disable individual libraries from Settings → Spectre Icons
+* Choose from Lucide, Font Awesome Free, and Phosphor (turn Phosphor on in Settings → Spectre Icons)
 * Upload custom SVG icons from Settings → My Icons
 * Manifest-driven rendering for bundled and uploaded SVG libraries
 * Inline SVG injection in editor preview and frontend
 * Disabled libraries are hidden from the picker; existing icons keep rendering
+* Add icons in the WordPress block editor with the Spectre Icon block and its searchable picker
+* Place any icon with the [spectre-icon name="github" size="20"] shortcode, with or without Elementor
 * Theme-friendly color inheritance through builder color controls
 
 Supported widgets: Icon, Icon Box, Icon List, Social Icons.
@@ -42,7 +45,7 @@ Supported widgets: Icon, Icon Box, Icon List, Social Icons.
 
 = Which page builders are supported? =
 
-Elementor 3.x and 4.x, tested through Elementor 4.x. The architecture is built to support additional builders in future releases.
+The WordPress block editor, and Elementor 3.x and 4.x, tested through Elementor 4.x. The architecture is built to support additional builders in future releases.
 
 = Can I disable individual icon libraries? =
 
@@ -52,9 +55,13 @@ Yes. Uncheck a library under Settings → Spectre Icons to hide it from the Elem
 
 Yes. Upload SVG files from Settings → My Icons. Uploaded icons are sanitized, stored in a site-specific My Icons library, and appear in supported builder icon pickers after the first upload.
 
+= Can I use icons without Elementor? =
+
+Yes. Add the Spectre Icon block in the WordPress editor, or use the shortcode, for example [spectre-icon name="github" size="20"]. Add library="fontawesome" to choose a library, and label="GitHub" to give the icon an accessible name.
+
 = What are the system requirements? =
 
-WordPress 6.0+, PHP 7.4+, and Elementor 3.x or 4.x tested through Elementor 4.x.
+WordPress 6.0+ and PHP 7.4+. Elementor is optional; its icon picker integration supports 3.x and 4.x, tested through Elementor 4.x.
 
 == Changelog ==
 
@@ -153,6 +160,11 @@ Fixes blank icon previews in the Elementor editor after plugin updates. Existing
 Adds reliable enable/disable controls for icon libraries. Existing icons on your site are not affected.
 
 == Icon Attributions ==
+
+= Phosphor =
+
+Phosphor Icons, regular style, MIT License, Copyright (c) 2023 Phosphor Icons
+https://github.com/phosphor-icons/core/blob/main/LICENSE
 
 = Font Awesome Free =
 Licensed under CC BY 4.0 (icons) and MIT (code).

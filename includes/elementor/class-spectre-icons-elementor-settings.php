@@ -173,7 +173,7 @@ if ( ! class_exists( 'Spectre_Icons_Elementor_Settings' ) ) :
 				$label_raw = isset( $lib['label'] ) ? (string) $lib['label'] : ucfirst( $slug );
 				$label     = wp_strip_all_tags( $label_raw );
 
-				$enabled = isset( $prefs[ $slug ] ) ? (bool) $prefs[ $slug ] : true;
+				$enabled = isset( $prefs[ $slug ] ) ? (bool) $prefs[ $slug ] : spectre_icons_is_library_enabled( $slug );
 
 				printf(
 					'<label class="spectre-icons-setting-item">
@@ -188,7 +188,7 @@ if ( ! class_exists( 'Spectre_Icons_Elementor_Settings' ) ) :
 			}
 
 			echo '</div>';
-			echo '<p class="description">' . esc_html__( 'Unchecked libraries are hidden from the Elementor icon picker. Icons already placed on your site will continue to render.', 'spectre-icons' ) . '</p>';
+			echo '<p class="description">' . esc_html__( 'Unchecked libraries are hidden from the icon pickers. Icons already placed on your site will continue to render.', 'spectre-icons' ) . '</p>';
 		}
 
 		/**

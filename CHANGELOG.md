@@ -6,7 +6,48 @@ reflects WordPress plugin releases for Spectre Icons.
 
 ## [Unreleased]
 
+### Added
+
+- Spectre Icon block (`spectre-icons/icon`) for the WordPress block editor,
+  with a searchable picker covering Lucide, Font Awesome, and My Icons, plus
+  size, color, alignment, spacing, link, and accessible-label settings. It
+  does not need Elementor. Libraries disabled in settings are hidden from the
+  picker; saved icons keep rendering. The block name and its attribute names
+  are serialization-anchored.
+- Phosphor icon library (1,512 regular-style icons, MIT), slug
+  `spectre-phosphor`, prefix `spectre-phosphor-`, both serialization-anchored.
+  It is off until enabled in Settings → Spectre Icons, so an update adds no new
+  picker tab. A manifest can now set `enabled_by_default` to `false`.
+- `npm run build:phosphor`, which generates the Phosphor manifest from the
+  pinned `@phosphor-icons/core` package and only ever adds icons, and
+  `npm run validate:phosphor`, now part of `check`.
+- `Spectre_Icons_Catalog` in `includes/core/`, the single source of truth for
+  finding, searching, and drawing icons. The block and shortcode both use it.
+- `npm run test:e2e:block`, now part of `check:full` and CI.
+- `[spectre-icon name="github" size="20"]` shortcode, which renders any
+  bundled or uploaded icon as inline SVG with or without Elementor (requested
+  by `spectre-base` for its footer icons). Icons are decorative
+  (`aria-hidden`) unless `label` is set; `library` limits the lookup to one
+  library; unknown names render nothing. Names are looked up in Lucide, then
+  Font Awesome (where the `brands-`, `solid-`, or `regular-` prefix is
+  optional), then My Icons. Any other library, such as Phosphor, must be named
+  with `library`, so adding a library never changes a saved shortcode.
+
 ### Changed
+
+- Tested up to WordPress 7.2 and Elementor 4.4.5.
+- Libraries disabled in settings are no longer decoded for Elementor's picker.
+- The block and shortcode read a single icon out of a bundled manifest instead
+  of decoding the whole file.
+- Moved the library on/off lookup and manifest registration into
+  `includes/core/`. The existing `spectre_icons_elementor_*` functions remain
+  and call core.
+- Moved the library registration helpers, including
+  `spectre_icons_ensure_manifests_registered()`, from `includes/elementor/` to
+  `includes/core/manifest-helpers.php`. Function names and behavior are
+  unchanged.
+- The missing-Elementor notice on the Plugins screen now says Elementor is
+  needed for the icon picker only.
 
 - Brought the repo to the companywide repo standard (`REPO_STANDARD.md` in both
   HQ roots, 2026-12-15): standard `.editorconfig`, `.gitattributes`, and
@@ -30,6 +71,9 @@ reflects WordPress plugin releases for Spectre Icons.
 
 ### Fixed
 
+- The My Icons label is no longer translated before WordPress's `init` action.
+  On newer WordPress versions with debug notices displayed, a site with an
+  uploaded icon printed a notice that broke logins and REST requests.
 - Resolved two high-severity Dependabot alerts: `adm-zip` (transitive via
   `@wordpress/env`, DoS via unbounded ZIP expansion) pinned to `^0.6.0` via
   an npm `overrides` entry, and `wp-coding-standards/wpcs` (arbitrary code

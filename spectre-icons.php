@@ -13,7 +13,7 @@
  * Domain Path: /languages
  * Requires at least: 6.0
  * Requires PHP: 7.4
- * Tested up to: 7.0
+ * Tested up to: 7.2
  *
  * @package SpectreIcons
  */
@@ -49,6 +49,11 @@ $spectre_icons_includes = array(
 	'includes/core/class-spectre-icons-icon-renderer.php',
 	'includes/core/manifest-helpers.php',
 	'includes/core/class-spectre-icons-user-library-manager.php',
+	'includes/core/class-spectre-icons-catalog.php',
+	'includes/core/class-spectre-icons-shortcode.php',
+
+	// Block editor — depends on core.
+	'includes/blocks/class-spectre-icons-block.php',
 
 	// Admin — builder-agnostic.
 	'includes/admin/class-spectre-icons-upload-page.php',
@@ -66,3 +71,5 @@ foreach ( $spectre_icons_includes as $spectre_icons_file ) {
 
 Spectre_Icons_User_Library_Manager::init();
 Spectre_Icons_Upload_Page::init();
+Spectre_Icons_Shortcode::init();
+Spectre_Icons_Block::init();

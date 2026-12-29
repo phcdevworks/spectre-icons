@@ -55,6 +55,13 @@ if ( ! class_exists( 'Spectre_Icons_Manifest_Registry' ) ) :
 		private static $icons_cache = array();
 
 		/**
+		 * Raw JSON of bundled manifests read by get_icon().
+		 *
+		 * @var array<string, string>
+		 */
+		private static $raw_cache = array();
+
+		/**
 		 * Register a manifest for a given library.
 		 *
 		 * @param string $library_slug  Library slug (e.g. 'spectre-lucide').
@@ -101,7 +108,7 @@ if ( ! class_exists( 'Spectre_Icons_Manifest_Registry' ) ) :
 			);
 
 			// Clear cache for this library in case we re-register.
-			unset( self::$icons_cache[ $slug ] );
+			unset( self::$icons_cache[ $slug ], self::$raw_cache[ $slug ] );
 		}
 
 		/**
@@ -160,6 +167,56 @@ if ( ! class_exists( 'Spectre_Icons_Manifest_Registry' ) ) :
 		 */
 		public static function get_icons_for( $slug ) {
 			return self::get_icons( $slug );
+		}
+
+		/**
+		 * Return one icon's manifest entry.
+		 *
+		 * The bundled manifests are megabytes of JSON, so a page that shows a
+		 * few icons should not decode thousands. They are flat
+		 * "slug": "<svg…>" maps, which allows a single entry to be cut out and
+		 * decoded alone. Any other manifest goes through the full loader.
+		 *
+		 * @param string $library_slug Sanitized library slug.
+		 * @param string $icon_slug    Sanitized icon slug.
+		 * @return array|null Manifest entry, or null when not found.
+		 */
+		public static function get_icon( $library_slug, $icon_slug ) {
+			$is_bundled = isset( spectre_icons_get_anchored_libraries()[ $library_slug ] );
+
+			if ( $is_bundled && ! isset( self::$icons_cache[ $library_slug ] ) && isset( self::$libraries[ $library_slug ] ) ) {
+				if ( ! isset( self::$raw_cache[ $library_slug ] ) ) {
+					$path = self::$libraries[ $library_slug ]['manifest'];
+					// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+					self::$raw_cache[ $library_slug ] = is_file( $path ) ? (string) file_get_contents( $path ) : '';
+				}
+
+				$raw   = self::$raw_cache[ $library_slug ];
+				$key   = '"' . $icon_slug . '": "<svg';
+				$start = strpos( $raw, $key );
+
+				if ( false === $start ) {
+					return null;
+				}
+
+				// The value ends at the first quote not escaped by a backslash.
+				$start += strlen( $key ) - 5;
+				$end    = $start + 1;
+				do {
+					$end += strcspn( $raw, '"\\', $end );
+					$char = isset( $raw[ $end ] ) ? $raw[ $end ] : '';
+					$end += '\\' === $char ? 2 : 0;
+				} while ( '\\' === $char );
+
+				$svg = json_decode( substr( $raw, $start, $end - $start + 1 ) );
+				if ( is_string( $svg ) ) {
+					return array( 'svg' => trim( $svg ) );
+				}
+			}
+
+			$icons = self::get_icons( $library_slug );
+
+			return isset( $icons[ $icon_slug ] ) ? $icons[ $icon_slug ] : null;
 		}
 
 		/**

@@ -19,6 +19,7 @@ final class SettingsAndLibraryManagerTest extends Spectre_Icons_PHPUnit_Test_Cas
 			array(
 				'spectre-lucide'      => true,
 				'spectre-fontawesome' => false,
+				'spectre-phosphor'    => false,
 			),
 			$sanitized
 		);

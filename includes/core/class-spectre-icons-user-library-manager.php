@@ -429,7 +429,9 @@ final class Spectre_Icons_User_Library_Manager {
 	 */
 	public static function library_definition() {
 		return array(
-			'label'         => __( 'My Icons', 'spectre-icons' ),
+			// Builders ask for definitions on plugins_loaded, before
+			// translations may be loaded. The label is only shown after init.
+			'label'         => did_action( 'init' ) ? __( 'My Icons', 'spectre-icons' ) : 'My Icons',
 			'label_icon'    => 'eicon-upload',
 			'manifest_file' => null,
 			'manifest_path' => self::get_manifest_path(),

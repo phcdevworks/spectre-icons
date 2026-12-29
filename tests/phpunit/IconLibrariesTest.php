@@ -20,6 +20,7 @@ final class IconLibrariesTest extends Spectre_Icons_PHPUnit_Test_Case {
 			array(
 				'spectre-lucide'      => false,
 				'spectre-fontawesome' => true,
+				'spectre-phosphor'    => false,
 			),
 			$preferences
 		);

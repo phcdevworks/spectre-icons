@@ -138,7 +138,7 @@ export function getLibraryTab(page: Page, libraryName: string): Locator {
 export async function selectFirstRenderedSpectreIcon(page: Page) {
   const modal = getIconManagerModal(page);
   const iconCandidate = modal
-    .locator('.spectre-icon-item, .spectre-icon--rendered, [class*="spectre-lucide-"], [class*="spectre-fa-"]')
+    .locator('.spectre-icon-item, .spectre-icon--rendered, [class*="spectre-lucide-"], [class*="spectre-fa-"], [class*="spectre-phosphor-"]')
     .first();
 
   await expect(iconCandidate).toBeVisible();

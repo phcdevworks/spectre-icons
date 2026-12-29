@@ -20,15 +20,7 @@ repo's own self-planned queue below. See company root
 [AGENTS.md](../../AGENTS.md) "Upstream Requests and Roadmap Self-Expansion"
 for the convention this section follows.
 
-- **`[spectre-icon]` shortcode** — requested by `project-design/spectre-base`,
-  2026-09-27. The theme renders footer social and contact icons with
-  `do_shortcode('[spectre-icon name="…" size="…"]')` and gates them on
-  `shortcode_exists('spectre-icon')`, but this plugin registers no shortcode
-  (its integration is Elementor-only), so those icons never render on any
-  site. Add a builder-independent `[spectre-icon name size]` shortcode that
-  outputs an accessible inline SVG (decorative by default, `aria-hidden`),
-  with unknown names rendering nothing. Theme usage is documented in
-  [spectre-base/README.md](../../project-design/spectre-base/README.md#footer-social-icons).
+No open requests.
 
 (Beaver Builder support, previously requested by
 `project-design/spectre-base` on 2026-06-27, was withdrawn — `spectre-base`
@@ -50,15 +42,6 @@ documented, stable registration hook. Full comparison table in
   — blocked until a viable target is confirmed
 - [ ] Add E2E coverage for the new builder's icon picker and rendering flows
 - [ ] Document the new builder's setup and compatibility requirements
-
-## P2: Icon Library Expansion
-
-- [ ] Evaluate candidate libraries for quality, license, and fit with Spectre deliverables
-  - Candidates: Phosphor Icons, Tabler Icons, Heroicons.
-
-- [ ] Add at least one new bundled library with serialization-safe slug and prefix
-
-- [ ] Document new slugs in the anchored registry in `manifest-helpers.php`
 
 ## P3: Pro Features
 
@@ -93,9 +76,7 @@ documented, stable registration hook. Full comparison table in
 
 1. Additional builder support - resume once a candidate builder ships a
    documented, stable icon-registration hook.
-2. Icon library expansion - grow catalog; independent of builder support, can
-   start any time.
-3. Pro features - only after free-tier product is mature and commercial path is
+2. Pro features - only after free-tier product is mature and commercial path is
    confirmed.
 
 ## Explicitly Out of Scope

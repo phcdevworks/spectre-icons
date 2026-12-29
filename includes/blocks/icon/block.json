@@ -1,0 +1,31 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "spectre-icons/icon",
+	"title": "Spectre Icon",
+	"category": "media",
+	"description": "Add an icon from Lucide, Font Awesome, Phosphor, or your uploaded icons.",
+	"keywords": [ "icon", "svg", "symbol" ],
+	"textdomain": "spectre-icons",
+	"attributes": {
+		"library": { "type": "string", "default": "" },
+		"icon": { "type": "string", "default": "" },
+		"size": { "type": "number", "default": 48 },
+		"label": { "type": "string", "default": "" },
+		"url": { "type": "string", "default": "" },
+		"opensInNewTab": { "type": "boolean", "default": false },
+		"textAlign": { "type": "string" }
+	},
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"color": { "background": true, "text": true },
+		"spacing": { "margin": true, "padding": true }
+	},
+	"example": {
+		"attributes": { "library": "spectre-lucide", "icon": "star" }
+	},
+	"editorScript": "spectre-icons-block-editor",
+	"editorStyle": "spectre-icons-block-editor",
+	"style": "spectre-icons-block"
+}

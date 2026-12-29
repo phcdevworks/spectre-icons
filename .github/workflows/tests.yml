@@ -126,6 +126,9 @@ jobs:
       - name: Run smoke tests
         run: npm run test:e2e:smoke
 
+      - name: Run Spectre Icon block tests
+        run: npm run test:e2e:block
+
       - name: Run Elementor icon flow tests
         run: npm run test:e2e:elementor
 

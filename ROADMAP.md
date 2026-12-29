@@ -14,6 +14,16 @@ this file does not restate delivered work.
 
 ---
 
+## Unreleased work awaiting browser verification
+
+These changes need a passing `npm run check:full` before moving to Delivered Phases.
+
+| Phase | Summary | Status |
+|---|---|---|
+| Shortcode | Builder-independent `[spectre-icon]` shortcode, requested by `project-design/spectre-base` for footer icons | Unreleased |
+| 2 P2 | Icon library expansion — Phosphor (1,512 regular-style icons, MIT), chosen by Bradley Potts on 2026-12-30 over Tabler and Heroicons; off by default | Unreleased |
+| Block editor | Spectre Icon block with a searchable picker, approved by Bradley Potts on 2026-12-30. It is a block of our own, so it does not depend on the picker-extension hook that keeps P1 on hold. Adds the `includes/core/` icon catalog as the single source of truth | Unreleased |
+
 ## Delivered Phases
 
 | Phase | Summary | Shipped in |
@@ -56,7 +66,7 @@ everywhere:
 | Candidate | Native picker | Documented registration hook | Rewrite risk |
 |---|---|---|---|
 | Divi | Font (v4) / SVG (v5) | None — internal-function override or separate module only | High (Divi 4→5 React rewrite) |
-| Gutenberg | No native icon picker exists | None (only a third-party plugin's own filter) | N/A — no real target |
+| Gutenberg | No native icon picker exists | None (only a third-party plugin's own filter) | N/A — served by our own Spectre Icon block instead |
 | Bricks | SVG-native | None shipped yet; active community request for exactly this filter, no official commitment | Low — stable core, no rewrite in progress |
 | Oxygen | SVG-native | None found | High — mid-rewrite onto the Breakdance engine |
 
@@ -79,31 +89,6 @@ before re-opening this phase.
 - Requires clean adapter boundary from Phase 2 P0 before starting (satisfied).
 - Requires the target builder to expose a documented, stable icon-
   registration hook — not currently true for any candidate.
-
----
-
-### P2: Icon Library Expansion
-
-**Objective** Add one or more additional curated icon libraries to increase the
-plugin's value without increasing maintenance complexity.
-
-**Why it matters** More icon options increase site-builder flexibility and
-reduce the need for competing plugins. Manifest-driven registration makes
-adding libraries low-risk.
-
-**Deliverables**
-
-- Evaluate candidate libraries for quality, license compatibility, and fit
-  with Spectre deliverables.
-- Add new libraries as bundled manifests with appropriate serialization-safe
-  slugs and class prefixes.
-- Document any new slugs in the anchored registry.
-
-**Candidates** (not committed):
-
-- Phosphor Icons
-- Tabler Icons
-- Heroicons
 
 ---
 
@@ -145,7 +130,5 @@ features that demand ongoing investment.
 
 1. **P1 - Additional builder** - resume once a candidate builder ships a
    documented, stable icon-registration hook.
-2. **P2 - Icon library expansion** - grow the library catalog; independent of
-   P1, can start any time.
-3. **P3 - Pro features** - only after a commercial delivery path is confirmed
+2. **P3 - Pro features** - only after a commercial delivery path is confirmed
    with Bradley Potts.
