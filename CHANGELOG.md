@@ -36,6 +36,9 @@ reflects WordPress plugin releases for Spectre Icons.
 ### Changed
 
 - Tested up to WordPress 7.2 and Elementor 4.4.5.
+- New WordPress.org banner and icon in the PHCDevworks light brand theme: Paper,
+  Deep Space Blue, Raspberry Red, and Archivo, colored from Spectre Tokens and drawn with the
+  plugin's own icons. The ghost is the plugin's icon.
 - Libraries disabled in settings are no longer decoded for Elementor's picker.
 - The block and shortcode read a single icon out of a bundled manifest instead
   of decoding the whole file.
