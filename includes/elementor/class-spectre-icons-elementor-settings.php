@@ -52,7 +52,7 @@ if ( ! class_exists( 'Spectre_Icons_Elementor_Settings' ) ) :
 
 			add_settings_section(
 				'spectre_icons_elementor_section',
-				esc_html__( 'Spectre Icons: Elementor Libraries', 'spectre-icons' ),
+				esc_html__( 'Spectre Icons: Icon Libraries', 'spectre-icons' ),
 				'__return_false',
 				'spectre_icons_elementor'
 			);
@@ -73,7 +73,7 @@ if ( ! class_exists( 'Spectre_Icons_Elementor_Settings' ) ) :
 		 */
 		public function register_menu_page() {
 			add_options_page(
-				esc_html__( 'Spectre Icons - Elementor', 'spectre-icons' ),
+				esc_html__( 'Spectre Icons', 'spectre-icons' ),
 				esc_html__( 'Spectre Icons', 'spectre-icons' ),
 				'manage_options',
 				'spectre-icons-elementor',
@@ -232,7 +232,7 @@ if ( ! class_exists( 'Spectre_Icons_Elementor_Settings' ) ) :
 			}
 
 			echo '<div class="wrap">';
-			echo '<h1>' . esc_html__( 'Spectre Icons – Elementor Integration', 'spectre-icons' ) . '</h1>';
+			echo '<h1>' . esc_html__( 'Spectre Icons', 'spectre-icons' ) . '</h1>';
 
 			echo '<form method="post" action="options.php">';
 			settings_fields( 'spectre_icons_elementor' );

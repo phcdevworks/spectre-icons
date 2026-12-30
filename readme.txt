@@ -1,6 +1,6 @@
 === Spectre Icons ===
 Contributors: phcdevworks
-Tags: icons, elementor, svg, lucide, font awesome
+Tags: icons, gutenberg, elementor, svg, font awesome
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -12,7 +12,7 @@ Adds Lucide, Font Awesome, Phosphor, and uploaded SVG icons to the block editor 
 
 == Description ==
 
-Spectre Icons registers curated and uploaded SVG icon libraries inside Elementor's icon picker and renders them as inline SVGs on the frontend.
+Spectre Icons adds curated and uploaded SVG icons to the WordPress block editor (Gutenberg) and to Elementor's icon picker, and renders them as inline SVGs on the frontend. Elementor is optional: the Spectre Icon block and the [spectre-icon] shortcode work without it.
 
 * Enable or disable individual libraries from Settings → Spectre Icons
 * Choose from Lucide, Font Awesome Free, and Phosphor (turn Phosphor on in Settings → Spectre Icons)
@@ -24,7 +24,7 @@ Spectre Icons registers curated and uploaded SVG icon libraries inside Elementor
 * Place any icon with the [spectre-icon name="github" size="20"] shortcode, with or without Elementor
 * Theme-friendly color inheritance through builder color controls
 
-Supported widgets: Icon, Icon Box, Icon List, Social Icons.
+Supported Elementor widgets: Icon, Icon Box, Icon List, Social Icons.
 
 == Installation ==
 
@@ -49,7 +49,7 @@ The WordPress block editor, and Elementor 3.x and 4.x, tested through Elementor 
 
 = Can I disable individual icon libraries? =
 
-Yes. Uncheck a library under Settings → Spectre Icons to hide it from the Elementor icon picker. Icons already placed on your site will continue to render.
+Yes. Uncheck a library under Settings → Spectre Icons to hide it from the block editor and Elementor icon pickers. Icons already placed on your site will continue to render.
 
 = Can I add my own icon packs? =
 

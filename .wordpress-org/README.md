@@ -1,7 +1,7 @@
 # Spectre Icons
 
 **Contributors:** phcdevworks
-**Tags:** icons, elementor, svg, lucide, font awesome
+**Tags:** icons, gutenberg, elementor, svg, font awesome
 **Requires at least:** 6.0
 **Tested up to:** 7.2
 **Requires PHP:** 7.4
@@ -9,13 +9,16 @@
 **License:** GPLv2 or later
 **License URI:** https://www.gnu.org/licenses/gpl-2.0.html
 
-Adds Lucide, Font Awesome, and uploaded SVG icon libraries to Elementor's icon picker.
+Adds Lucide, Font Awesome, Phosphor, and uploaded SVG icons to the block editor and Elementor.
 
 ## Description
 
-Spectre Icons registers curated and uploaded SVG icon libraries inside Elementor's icon picker and renders them as inline SVGs on the frontend. Key features:
+Spectre Icons adds curated and uploaded SVG icons to the WordPress block editor (Gutenberg) and to Elementor's icon picker, and renders them as inline SVGs on the frontend. Elementor is optional: the Spectre Icon block and the `[spectre-icon]` shortcode work without it. Key features:
 
 - Enable or disable individual libraries from **Settings -> Spectre Icons**
+- Choose from Lucide, Font Awesome Free, and Phosphor (turn Phosphor on in **Settings -> Spectre Icons**)
+- Add icons in the WordPress block editor with the Spectre Icon block and its searchable picker
+- Place any icon with the `[spectre-icon name="github" size="20"]` shortcode, with or without Elementor
 - Upload custom SVG icons from **Settings -> My Icons**
 - Manifest-driven rendering for bundled and uploaded SVG libraries
 - Inline SVG injection in Elementor editor preview and frontend
@@ -31,10 +34,10 @@ Spectre Icons registers curated and uploaded SVG icon libraries inside Elementor
 ## Frequently Asked Questions
 
 **Do I need Elementor installed?**
-Yes, the current integration targets Elementor 3.x and 4.x. The architecture is modular for future builder support.
+No. The Spectre Icon block and the `[spectre-icon]` shortcode work without it. The Elementor icon picker integration supports Elementor 3.x and 4.x.
 
 **Can I disable individual icon libraries?**
-Yes. Uncheck a library under **Settings -> Spectre Icons** to hide it from the Elementor icon picker. Icons already placed on your site will continue to render.
+Yes. Uncheck a library under **Settings -> Spectre Icons** to hide it from the block editor and Elementor icon pickers. Icons already placed on your site will continue to render.
 
 **Why does the plugin use JSON manifests?**
 Manifests keep SVG markup out of PHP files and allow the plugin to load icons efficiently. Bundled icon source files are locked assets.
@@ -105,6 +108,7 @@ Yes. Upload SVG files from **Settings -> My Icons**. Uploaded icons are sanitize
 Spectre Icons plugin code is GPL-2.0-or-later. Bundled icon packs retain their upstream licenses:
 
 - Lucide — ISC (MIT-compatible): https://github.com/lucide-icons/lucide
+- Phosphor (regular style) — MIT: https://github.com/phosphor-icons/core/blob/main/LICENSE
 - Font Awesome Free — CC BY 4.0 for icons / MIT for code: https://fontawesome.com/license/free
 
 See LICENSE for details.

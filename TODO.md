@@ -29,6 +29,33 @@ is not adopting a page builder; see its `TODO.md` "Do not add page builder
 
 ---
 
+## P0: Stop Loading Icon Lists on Visitor Pages
+
+The Elementor adapter decodes the full Lucide and Font Awesome manifests
+(3.3 MB) on every request to build the picker's icon lists, even on pages with
+no icons. Published 1.5.0 does this too.
+
+Measured 2026-12-30 on local wp-env (WordPress 6.7, Elementor 3.29.2, Phosphor
+off): median full response time, 4 rounds per version, plugin state confirmed
+every round.
+
+| Page | Plugin off | 1.5.0 | Unreleased | Trial fix |
+|---|---|---|---|---|
+| No icons | 53 ms | 79 ms | 84 ms | 57 ms |
+| Block and shortcode page | 53 ms | 79 ms | 84 ms | 58 ms |
+| Elementor page with icons | 57 ms | 100 ms | 104 ms | 61 ms |
+| Elementor editor | 57 ms | 97 ms | 99 ms | 90 ms |
+
+The trial fix built the lists only for admin, REST, WP-CLI, and
+`elementor-preview` requests, and dropped the adapter constructor's early load.
+It was tested in a temporary copy and is not in this repo.
+
+- [ ] Build picker icon lists only on requests that can show a picker
+- [ ] Add a unit test that a visitor request does not decode a bundled manifest
+- [ ] Pass `npm run check:full`, with saved icons and the picker unchanged
+
+---
+
 ## P1: Additional Builder Support — ON HOLD (2026-07-19)
 
 Divi was selected as the target, then research found it has no documented,
@@ -74,9 +101,10 @@ documented, stable registration hook. Full comparison table in
 
 ## Recommended Execution Order
 
-1. Additional builder support - resume once a candidate builder ships a
+1. Stop loading icon lists on visitor pages - before the next release.
+2. Additional builder support - resume once a candidate builder ships a
    documented, stable icon-registration hook.
-2. Pro features - only after free-tier product is mature and commercial path is
+3. Pro features - only after free-tier product is mature and commercial path is
    confirmed.
 
 ## Explicitly Out of Scope

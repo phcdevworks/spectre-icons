@@ -49,8 +49,11 @@ reflects WordPress plugin releases for Spectre Icons.
   `spectre_icons_ensure_manifests_registered()`, from `includes/elementor/` to
   `includes/core/manifest-helpers.php`. Function names and behavior are
   unchanged.
-- The missing-Elementor notice on the Plugins screen now says Elementor is
-  needed for the icon picker only.
+- The plugin description, readmes, and settings screen now present the block
+  editor (Gutenberg) and Elementor as equal options, with Elementor optional.
+  The `gutenberg` tag replaces `lucide` in the WordPress.org tags.
+- The missing-Elementor notice on the Plugins screen now says only the Elementor
+  picker is unavailable, and that the block and shortcode work without it.
 
 - Brought the repo to the companywide repo standard (`REPO_STANDARD.md` in both
   HQ roots, 2026-12-15): standard `.editorconfig`, `.gitattributes`, and

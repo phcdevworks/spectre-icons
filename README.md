@@ -4,14 +4,15 @@ Spectre Icons is PHCDevworks' WordPress icon-management product. It brings
 bundled and custom SVG libraries into WordPress workflows while serving as the
 public entry point to the wider Spectre ecosystem.
 
-The plugin adds bundled and uploaded SVG icon libraries to Elementor's icon
-picker, with per-library enable/disable controls. Icons render as inline SVG so
+The plugin adds bundled and uploaded SVG icon libraries to the WordPress block
+editor (Gutenberg) and to Elementor's icon picker, with per-library
+enable/disable controls. Elementor is optional. Icons render as inline SVG so
 they inherit theme colors through builder color controls, and uploaded icons
 are sanitized and stored in a site-specific My Icons library.
 
 Maintained by [PHCDevworks](https://go.phcdev.co). It ships bundled SVG icon
 libraries (Lucide, Font Awesome Free, and Phosphor) and per-library enable/disable
-controls for Elementor's icon picker today, with the architecture built to
+controls for the block editor and Elementor today, with the architecture built to
 support additional page builders as they're added.
 
 ## Repository Snapshot
@@ -53,7 +54,8 @@ support additional page builders as they're added.
 [![License](https://img.shields.io/github/license/phcdevworks/spectre-icons)](LICENSE)
 
 Spectre Icons adds Lucide, Font Awesome Free, Phosphor, and your own uploaded SVG icons to
-Elementor's icon picker as inline SVG. Libraries can be enabled or disabled
+the WordPress block editor (Gutenberg) and Elementor as inline SVG. Elementor is
+optional. Libraries can be enabled or disabled
 individually from plugin settings. Disabled libraries are hidden from the picker
 — icons already placed on your site keep rendering.
 
@@ -65,10 +67,10 @@ individually from plugin settings. Disabled libraries are hidden from the picker
 
 **Use Spectre Icons if:**
 
-- You are building WordPress sites with Elementor and want Lucide or Font
-  Awesome Free in the icon picker.
+- You are building WordPress sites with the block editor or Elementor and want
+  Lucide, Font Awesome Free, or Phosphor in an icon picker.
 - You want icons to render as inline SVG so they inherit theme colors through
-  Elementor's color controls without a separate font file.
+  the editor's color controls without a separate font file.
 - You want to enable or disable icon libraries individually without touching
   icons already placed on your site.
 - You want a site-specific `My Icons` library for sanitized SVG uploads.
@@ -82,6 +84,9 @@ individually from plugin settings. Disabled libraries are hidden from the picker
 
 ## Features
 
+- Spectre Icon block for the WordPress block editor, with a searchable picker
+- Elementor icon picker integration
+- `[spectre-icon]` shortcode for content, widgets, and theme templates
 - Manifest-driven icon library registration — no scattered builder-specific definitions
 - Inline SVG rendering in both editor preview and frontend
 - Enable or disable individual icon libraries from plugin settings
@@ -117,8 +122,12 @@ bin/lint-php.sh
 ## Usage
 
 Go to `Settings -> Spectre Icons` and enable the libraries you want. Use
-`Settings -> My Icons` to upload site-specific SVG icons. Then open any
-Elementor widget that has an icon field and choose a Spectre Icons tab from the
+`Settings -> My Icons` to upload site-specific SVG icons. Then add icons in the
+block editor, in Elementor, or with a shortcode.
+
+### Elementor
+
+Open any Elementor widget that has an icon field and choose a Spectre Icons tab from the
 picker.
 
 Supported widgets include Icon, Icon Box, Icon List, and Social Icons.

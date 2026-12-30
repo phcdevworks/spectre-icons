@@ -150,7 +150,7 @@ function spectre_icons_elementor_missing_elementor_notice() {
 	}
 
 	echo '<div class="notice notice-warning"><p>';
-	echo esc_html__( 'Spectre Icons needs Elementor for its icon picker. The [spectre-icon] shortcode works without it.', 'spectre-icons' );
+	echo esc_html__( 'Elementor is not active, so its Spectre Icons picker is unavailable. The Spectre Icon block and the [spectre-icon] shortcode work without it.', 'spectre-icons' );
 	echo '</p></div>';
 }
 
