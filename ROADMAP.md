@@ -14,16 +14,6 @@ this file does not restate delivered work.
 
 ---
 
-## Unreleased work awaiting browser verification
-
-These changes need a passing `npm run check:full` before moving to Delivered Phases.
-
-| Phase | Summary | Status |
-|---|---|---|
-| Shortcode | Builder-independent `[spectre-icon]` shortcode, requested by `project-design/spectre-base` for footer icons | Unreleased |
-| 2 P2 | Icon library expansion — Phosphor (1,512 regular-style icons, MIT), chosen by Bradley Potts on 2026-12-30 over Tabler and Heroicons; off by default | Unreleased |
-| Block editor | Spectre Icon block with a searchable picker, approved by Bradley Potts on 2026-12-30. It is a block of our own, so it does not depend on the picker-extension hook that keeps P1 on hold. Adds the `includes/core/` icon catalog as the single source of truth | Unreleased |
-
 ## Delivered Phases
 
 | Phase | Summary | Shipped in |
@@ -32,6 +22,10 @@ These changes need a passing `npm run check:full` before moving to Delivered Pha
 | 1 (My Icons) | `My Icons` — site-specific, unlimited-by-default user-upload library (`spectre-user` slug, `spectre-user-` prefix), file-based SVG storage, admin upload/delete page, one-time migration from the legacy `1.4.x` inline-manifest format | 1.3.0–1.5.0 |
 | 2 P0 | Elementor integration hardening — closed E2E coverage gaps (icon-reset regression, None-selection, settings persistence, both-libraries-disabled), validated editor preview across Elementor 3.x/4.x, documented extension points (`docs/elementor-extension-points.md`), confirmed the `includes/core/` ↔ `includes/elementor/` adapter boundary is clean enough to template a second builder | 1.5.x |
 | 2 P1 (research) | Additional-builder target selection — evaluated Divi, Gutenberg, Bricks, and Oxygen against Elementor's `additional_tabs` model; none currently ships a documented, stable icon-registration hook. Decision: hold implementation until one does (see "On Hold" below) | 1.5.x |
+| Shortcode | Render bundled and uploaded icons with `[spectre-icon]` without a page builder | 1.6.0 |
+| 2 P2 | Phosphor library with 1,512 regular-style icons, disabled by default | 1.6.0 |
+| Block editor | Spectre Icon block with a searchable picker and a shared icon catalog for the block and shortcode | 1.6.0 |
+| Performance | Load Elementor libraries once per request and skip picker lists on visitor pages | 1.6.0 |
 
 Full history is in [CHANGELOG.md](CHANGELOG.md).
 

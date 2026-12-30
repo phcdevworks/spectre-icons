@@ -6,12 +6,21 @@ reflects WordPress plugin releases for Spectre Icons.
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-30
+
+**Release Title:** Spectre Icon Block, Shortcode, and Phosphor Icons
+
+Contract change type: additive
+
+Existing icon classes and library settings remain valid. No migration is required.
+
 ### Added
 
 - Spectre Icon block (`spectre-icons/icon`) for the WordPress block editor,
-  with a searchable picker covering Lucide, Font Awesome, and My Icons, plus
-  size, color, alignment, spacing, link, and accessible-label settings. It
-  does not need Elementor. Libraries disabled in settings are hidden from the
+  with a searchable picker covering Lucide, Font Awesome, My Icons, and
+  Phosphor when enabled. Settings include size, color, alignment, spacing,
+  link, and an accessible label. The block works without Elementor.
+  Libraries disabled in settings are hidden from the
   picker; saved icons keep rendering. The block name and its attribute names
   are serialization-anchored.
 - Phosphor icon library (1,512 regular-style icons, MIT), slug
@@ -25,8 +34,7 @@ reflects WordPress plugin releases for Spectre Icons.
   finding, searching, and drawing icons. The block and shortcode both use it.
 - `npm run test:e2e:block`, now part of `check:full` and CI.
 - `[spectre-icon name="github" size="20"]` shortcode, which renders any
-  bundled or uploaded icon as inline SVG with or without Elementor (requested
-  by `spectre-base` for its footer icons). Icons are decorative
+  bundled or uploaded icon as inline SVG with or without Elementor. Icons are decorative
   (`aria-hidden`) unless `label` is set; `library` limits the lookup to one
   library; unknown names render nothing. Names are looked up in Lucide, then
   Font Awesome (where the `brands-`, `solid-`, or `regular-` prefix is
@@ -54,7 +62,6 @@ reflects WordPress plugin releases for Spectre Icons.
   The `gutenberg` tag replaces `lucide` in the WordPress.org tags.
 - The missing-Elementor notice on the Plugins screen now says only the Elementor
   picker is unavailable, and that the block and shortcode work without it.
-
 - Brought the repo to the companywide repo standard (`REPO_STANDARD.md` in both
   HQ roots, 2026-12-15): standard `.editorconfig`, `.gitattributes`, and
   `.claude/settings.json`, Dependabot config, and issue templates; every agent
@@ -77,6 +84,12 @@ reflects WordPress plugin releases for Spectre Icons.
 
 ### Fixed
 
+- Reduced rendering time on pages with many Elementor icons. Elementor
+  asks for the icon libraries on every icon render, and the plugin reloaded all
+  of them each time, including in 1.5.0. They are now loaded once per request,
+  and visitor pages skip the icon-picker lists. In a local test, 217 icon
+  renders went from about 3.9 seconds to about 0.03 seconds with identical
+  output.
 - The My Icons label is no longer translated before WordPress's `init` action.
   On newer WordPress versions with debug notices displayed, a site with an
   uploaded icon printed a notice that broke logins and REST requests.
@@ -415,7 +428,8 @@ Release Title: Initial Public Foundation
 - Improved editor tooling support with updated local diagnostics and stub
   configuration for PHP development.
 
-[unreleased]: https://github.com/phcdevworks/spectre-icons/compare/1.5.0...HEAD
+[unreleased]: https://github.com/phcdevworks/spectre-icons/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/phcdevworks/spectre-icons/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/phcdevworks/spectre-icons/compare/1.4.1...1.5.0
 [1.4.1]: https://github.com/phcdevworks/spectre-icons/compare/1.4.0...1.4.1
 [1.4.0]: https://github.com/phcdevworks/spectre-icons/compare/1.3.1...1.4.0

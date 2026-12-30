@@ -114,6 +114,7 @@ final class Spectre_Icons_Upload_Page {
 			wp_send_json_error( array( 'message' => __( 'No file received or upload error.', 'spectre-icons' ) ), 400 );
 		}
 
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Fields are checked individually below, preserving the exact path for is_uploaded_file().
 		$file = $_FILES['svg_file'];
 		$name = isset( $file['name'] ) ? sanitize_file_name( wp_unslash( $file['name'] ) ) : '';
 		$ext  = strtolower( pathinfo( $name, PATHINFO_EXTENSION ) );

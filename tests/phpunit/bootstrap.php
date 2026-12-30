@@ -31,7 +31,10 @@ $GLOBALS['spectre_wp_current_screen']                = (object) array( 'id' => '
 $GLOBALS['spectre_icons_library_definitions_cache']  = null;
 $GLOBALS['spectre_icons_elementor_settings_manager'] = null;
 
+$GLOBALS['spectre_wp_is_admin'] = true;
+
 function spectre_icons_tests_reset_wordpress_state() {
+	$GLOBALS['spectre_wp_is_admin']                      = true;
 	$GLOBALS['spectre_wp_filters']                       = array();
 	$GLOBALS['spectre_wp_actions']                       = array();
 	$GLOBALS['spectre_wp_options']                       = array();
@@ -240,7 +243,7 @@ if ( ! function_exists( 'esc_html__' ) ) {
 
 if ( ! function_exists( 'is_admin' ) ) {
 	function is_admin() {
-		return true;
+		return $GLOBALS['spectre_wp_is_admin'];
 	}
 }
 

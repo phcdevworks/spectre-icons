@@ -5,7 +5,7 @@
 **Requires at least:** 6.0
 **Tested up to:** 7.2
 **Requires PHP:** 7.4
-**Stable tag:** 1.5.0
+**Stable tag:** 1.6.0
 **License:** GPLv2 or later
 **License URI:** https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,13 @@ Manifests keep SVG markup out of PHP files and allow the plugin to load icons ef
 Yes. Upload SVG files from **Settings -> My Icons**. Uploaded icons are sanitized, stored in a site-specific My Icons library, and appear in supported builder icon pickers after the first upload.
 
 ## Changelog
+
+### 1.6.0
+
+* Add icons in the WordPress block editor with the Spectre Icon block or use the `[spectre-icon]` shortcode. Elementor is optional.
+* Enable Phosphor in Settings → Spectre Icons to add 1,512 icons.
+* Speed up pages with many Elementor icons by loading libraries once per request and skipping picker lists on visitor pages.
+* Fix an early translation notice that could disrupt logins and REST requests on sites with uploaded icons.
 
 ### 1.5.0
 

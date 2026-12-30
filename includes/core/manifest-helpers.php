@@ -93,7 +93,7 @@ function spectre_icons_get_library_definitions() {
 		}
 
 		$filename = basename( $file );
-		$slug     = sanitize_key( substr( $filename, 0, -5 ) ); // strip .json
+		$slug     = sanitize_key( substr( $filename, 0, -5 ) ); // Strip the .json extension.
 
 		if ( '' === $slug ) {
 			continue;

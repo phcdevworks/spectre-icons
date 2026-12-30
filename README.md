@@ -22,7 +22,7 @@ support additional page builders as they're added.
 | Project team | `project-plugins` |
 | Repository role | WordPress and Elementor icon-library plugin |
 | Package/artifact | `spectre-icons` |
-| Current version/status | 1.5.0 |
+| Current version/status | 1.6.0 |
 
 ## Standard Workflow
 

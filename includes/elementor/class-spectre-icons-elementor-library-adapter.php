@@ -41,13 +41,19 @@ if ( ! class_exists( 'Spectre_Icons_Elementor_Library_Adapter' ) ) :
 		private $libraries = array();
 
 		/**
+		 * Request state the libraries were built for, or '' when not reusable.
+		 *
+		 * @var string
+		 */
+		private $loaded_for = '';
+
+		/**
 		 * Constructor.
 		 *
 		 * @param Spectre_Icons_Elementor_Settings $settings Settings manager instance.
 		 */
 		private function __construct( Spectre_Icons_Elementor_Settings $settings ) {
 			$this->settings = $settings;
-			$this->load_libraries();
 		}
 
 		/**
@@ -61,6 +67,27 @@ if ( ! class_exists( 'Spectre_Icons_Elementor_Library_Adapter' ) ) :
 				self::$instance = new self( $settings );
 			}
 			return self::$instance;
+		}
+
+		/**
+		 * Load the libraries once per request.
+		 *
+		 * Elementor asks for its icon tabs every time it renders an icon, and
+		 * building them reads megabytes of JSON. Nothing is reused before
+		 * wp_loaded, while other plugins can still add libraries, or once the
+		 * request turns out to need the picker's icon lists.
+		 *
+		 * @return void
+		 */
+		private function maybe_load_libraries() {
+			$state = spectre_icons_elementor_needs_icon_lists() ? 'with-lists' : 'without-lists';
+
+			if ( $state === $this->loaded_for ) {
+				return;
+			}
+
+			$this->load_libraries();
+			$this->loaded_for = did_action( 'wp_loaded' ) ? $state : '';
 		}
 
 		/**
@@ -179,8 +206,7 @@ if ( ! class_exists( 'Spectre_Icons_Elementor_Library_Adapter' ) ) :
 		 * @return array
 		 */
 		public function register_additional_tabs( $tabs ) {
-			// Refresh at the moment Elementor asks (prevents stale/late filter issues).
-			$this->load_libraries();
+			$this->maybe_load_libraries();
 
 			if ( ! is_array( $tabs ) ) {
 				$tabs = array();

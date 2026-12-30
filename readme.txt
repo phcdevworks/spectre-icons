@@ -4,7 +4,7 @@ Tags: icons, gutenberg, elementor, svg, font awesome
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -64,6 +64,13 @@ Yes. Add the Spectre Icon block in the WordPress editor, or use the shortcode, f
 WordPress 6.0+ and PHP 7.4+. Elementor is optional; its icon picker integration supports 3.x and 4.x, tested through Elementor 4.x.
 
 == Changelog ==
+
+= 1.6.0 =
+
+* Add icons in the WordPress block editor with the Spectre Icon block or use the [spectre-icon] shortcode. Elementor is optional.
+* Enable Phosphor in Settings → Spectre Icons to add 1,512 icons.
+* Speed up pages with many Elementor icons by loading libraries once per request and skipping picker lists on visitor pages.
+* Fix an early translation notice that could disrupt logins and REST requests on sites with uploaded icons.
 
 = 1.5.0 =
 
@@ -137,6 +144,9 @@ WordPress 6.0+ and PHP 7.4+. Elementor is optional; its icon picker integration 
 * Cleaned up WordPress.org ZIP packaging
 
 == Upgrade Notice ==
+
+= 1.6.0 =
+Adds a block, shortcode, and optional Phosphor library. Existing icons keep rendering without migration. Improves Elementor page speed.
 
 = 1.5.0 =
 Migrates uploaded My Icons storage to individual SVG files plus a compiled editor manifest. Existing uploaded icons and saved spectre-user-* icon classes are preserved.

@@ -3,7 +3,7 @@
  * Plugin Name: Spectre Icons
  * Plugin URI: https://github.com/phcdevworks/spectre-icons
  * Description: Adds Lucide, Font Awesome, Phosphor, and uploaded SVG icons to the WordPress block editor and Elementor.
- * Version: 1.5.0
+ * Version: 1.6.0
  * Author: PHCDevworks
  * Author URI: https://phcdevworks.com/
  * License: GPLv2 or later
@@ -38,7 +38,7 @@ if ( version_compare( PHP_VERSION, '7.4', '<' ) ) {
 	return;
 }
 
-define( 'SPECTRE_ICONS_VERSION', '1.5.0' );
+define( 'SPECTRE_ICONS_VERSION', '1.6.0' );
 define( 'SPECTRE_ICONS_PATH', plugin_dir_path( __FILE__ ) );
 define( 'SPECTRE_ICONS_URL', plugin_dir_url( __FILE__ ) );
 

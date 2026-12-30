@@ -1,6 +1,6 @@
 {
   "name": "spectre-icons",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "private": true,
   "description": "Spectre Icons is PHCDevworks' WordPress icon-management product. It brings bundled and custom SVG libraries into WordPress workflows while serving as the public entry point to the wider Spectre ecosystem.",
   "directories": {

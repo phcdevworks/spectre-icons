@@ -90,6 +90,21 @@ function spectre_icons_elementor_get_icon_preview_config() {
 }
 
 /**
+ * Whether this request can show Elementor's icon picker.
+ *
+ * Only the picker needs the full list of icon names. Building it decodes every
+ * enabled manifest, so visitor pages skip it. Rendering does not use the list.
+ *
+ * @return bool
+ */
+function spectre_icons_elementor_needs_icon_lists() {
+	return is_admin()
+		|| ( defined( 'REST_REQUEST' ) && REST_REQUEST )
+		|| ( defined( 'WP_CLI' ) && WP_CLI )
+		|| isset( $_GET['elementor-preview'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+}
+
+/**
  * Register manifest libraries with the core renderer + return Elementor-ready config.
  *
  * @param array $libraries Existing icon libraries.
@@ -100,7 +115,8 @@ function spectre_icons_elementor_register_manifest_libraries( $libraries ) {
 		$libraries = array();
 	}
 
-	$defs = spectre_icons_get_library_definitions();
+	$defs        = spectre_icons_get_library_definitions();
+	$needs_lists = spectre_icons_elementor_needs_icon_lists();
 
 	foreach ( $defs as $slug => $def ) {
 		$slug = sanitize_key( $slug );
@@ -124,7 +140,7 @@ function spectre_icons_elementor_register_manifest_libraries( $libraries ) {
 				'manifest'        => $real,
 				'prefix'          => $class_prefix,
 				// A disabled library offers nothing to pick, so skip decoding it.
-				'icons'           => spectre_icons_is_library_enabled( $slug ) ? Spectre_Icons_Manifest_Registry::get_icon_slugs( $slug ) : array(),
+				'icons'           => $needs_lists && spectre_icons_is_library_enabled( $slug ) ? Spectre_Icons_Manifest_Registry::get_icon_slugs( $slug ) : array(),
 				'render_callback' => array( 'Spectre_Icons_Icon_Renderer', 'render_icon' ),
 				'native'          => false,
 				'ver'             => (string) filemtime( $real ),
